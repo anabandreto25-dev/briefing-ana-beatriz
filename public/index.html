@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing · Ana Beatriz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#F6F1E6;
+  --ink:#141210;
+  --brown:#2B1500;
+  --taupe:#95877C;
+  --taupe-soft:#EFE9E0;
+  --ring:rgba(43,21,0,0.14);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg-soft);
+  color:var(--ink);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.app{
+  max-width:720px;
+  margin:0 auto;
+  padding:48px 24px 96px;
+}
+@media (max-width:600px){
+  .app{padding:32px 18px 72px;}
+}
+
+.card{
+  background:var(--bg);
+  border-radius:20px;
+  padding:48px 44px;
+  box-shadow:0 1px 2px rgba(20,18,16,0.04), 0 20px 48px -24px rgba(43,21,0,0.18);
+}
+@media (max-width:600px){
+  .card{padding:32px 24px;border-radius:16px;}
+}
+
+.eyebrow{
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--taupe);
+  margin:0 0 14px;
+}
+h1.title{
+  font-size:30px;
+  font-weight:800;
+  line-height:1.22;
+  color:var(--ink);
+  margin:0 0 20px;
+  letter-spacing:-0.01em;
+}
+@media (max-width:600px){h1.title{font-size:25px;}}
+
+.intro-text{
+  color:var(--brown);
+  font-size:16.5px;
+  line-height:1.7;
+  margin:0 0 28px;
+}
+.intro-text p{margin:0 0 14px;}
+.intro-text p:last-child{margin-bottom:0;}
+
+.ritual-box{
+  background:var(--taupe-soft);
+  border-radius:14px;
+  padding:22px 24px;
+  margin:0 0 32px;
+}
+.ritual-box .ritual-title{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--brown);
+  margin:0 0 12px;
+}
+.ritual-list{list-style:none;margin:0;padding:0;}
+.ritual-list li{
+  position:relative;
+  padding-left:22px;
+  color:var(--brown);
+  font-size:15px;
+  line-height:1.6;
+  margin-bottom:8px;
+}
+.ritual-list li:last-child{margin-bottom:0;}
+.ritual-list li::before{
+  content:"—";
+  position:absolute;
+  left:0;
+  color:var(--taupe);
+}
+
+.field-group{margin-bottom:16px;}
+.field-group label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:6px;
+}
+.text-input{
+  width:100%;
+  padding:13px 15px;
+  border:1.5px solid var(--taupe-soft);
+  border-radius:10px;
+  font-family:inherit;
+  font-size:15px;
+  color:var(--ink);
+  background:var(--bg);
+  transition:border-color .15s ease;
+}
+.text-input:focus{outline:none;border-color:var(--taupe);}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:600;
+  border:none;
+  border-radius:10px;
+  padding:14px 26px;
+  cursor:pointer;
+  transition:opacity .15s ease, transform .1s ease;
+}
+.btn:active{transform:scale(0.98);}
+.btn-primary{background:var(--brown);color:var(--bg-soft);}
+.btn-primary:hover{opacity:0.88;}
+.btn-primary:disabled{opacity:0.4;cursor:not-allowed;}
+.btn-ghost{background:transparent;color:var(--brown);border:1.5px solid var(--taupe-soft);}
+.btn-ghost:hover{border-color:var(--taupe);}
+.btn-block{width:100%;margin-top:8px;}
+
+.footer-note{
+  text-align:center;
+  margin-top:28px;
+  font-size:12px;
+  color:var(--taupe);
+}
+.footer-note a{color:var(--taupe);cursor:pointer;text-decoration:underline;}
+
+/* ---------- Section dividers on the all-in-one page ---------- */
+.section-divider{
+  margin:36px 0 24px;
+  padding-top:28px;
+  border-top:1.5px solid var(--taupe-soft);
+}
+.section-divider:first-child{margin-top:0;padding-top:0;border-top:none;}
+.section-eyebrow{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.07em;
+  text-transform:uppercase;
+  color:var(--taupe);
+  margin:0 0 6px;
+}
+.section-title{
+  font-size:21px;
+  font-weight:800;
+  color:var(--ink);
+  margin:0 0 4px;
+  letter-spacing:-0.01em;
+}
+
+.q-block{margin-bottom:26px;}
+.q-label{
+  font-size:15.5px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.45;
+  margin:0 0 6px;
+}
+.q-helper{
+  font-size:13.5px;
+  color:var(--taupe);
+  line-height:1.55;
+  margin:0 0 12px;
+}
+.answer-wrap{position:relative;}
+textarea.answer{
+  width:100%;
+  min-height:100px;
+  padding:14px 52px 14px 15px;
+  border:1.5px solid var(--taupe-soft);
+  border-radius:12px;
+  font-family:inherit;
+  font-size:15px;
+  line-height:1.55;
+  color:var(--ink);
+  resize:vertical;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+textarea.answer:focus{outline:none;border-color:var(--taupe);}
+textarea.answer.recording{
+  border-color:var(--brown);
+  box-shadow:0 0 0 4px var(--ring);
+}
+textarea.answer.transcribing{
+  border-color:var(--taupe);
+  opacity:0.6;
+}
+.mic-btn{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:1.5px solid var(--taupe-soft);
+  background:var(--bg);
+  color:var(--taupe);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .15s ease;
+}
+.mic-btn:hover{border-color:var(--taupe);}
+.mic-btn:disabled{opacity:0.5;cursor:wait;}
+.mic-btn.active{
+  background:var(--brown);
+  border-color:var(--brown);
+  color:var(--bg-soft);
+  animation:pulse 1.4s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(43,21,0,0.35);}
+  70%{box-shadow:0 0 0 9px rgba(43,21,0,0);}
+  100%{box-shadow:0 0 0 0 rgba(43,21,0,0);}
+}
+.mic-hint{
+  font-size:11.5px;
+  color:var(--taupe);
+  margin-top:6px;
+}
+.mic-unsupported{
+  font-size:12px;
+  color:var(--taupe);
+  margin-top:6px;
+  font-style:italic;
+}
+.rec-indicator{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:6px;
+  font-size:11.5px;
+  color:var(--brown);
+  font-weight:600;
+}
+.rec-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#B3261E;
+  flex-shrink:0;
+  animation:dotBlink 1s infinite;
+}
+@keyframes dotBlink{
+  0%,100%{opacity:1;} 50%{opacity:0.25;}
+}
+.rec-bars{
+  display:flex;
+  align-items:flex-end;
+  gap:2px;
+  height:14px;
+}
+.rec-bars span{
+  display:block;
+  width:3px;
+  min-height:2px;
+  background:var(--brown);
+  border-radius:2px;
+}
+.rec-time{
+  color:var(--taupe);
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+}
+
+.submit-row{
+  margin-top:8px;
+  padding-top:28px;
+  border-top:1.5px solid var(--taupe-soft);
+}
+
+/* ---------- Thanks ---------- */
+.thanks-icon{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--taupe-soft);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;color:var(--brown);
+}
+
+/* ---------- Admin ---------- */
+.admin-item{
+  border:1.5px solid var(--taupe-soft);
+  border-radius:12px;
+  padding:16px 18px;
+  margin-bottom:12px;
+  cursor:pointer;
+}
+.admin-item:hover{border-color:var(--taupe);}
+.admin-item .name{font-weight:700;font-size:15px;color:var(--ink);}
+.admin-item .meta{font-size:12.5px;color:var(--taupe);margin-top:2px;}
+.admin-answer-block{margin-bottom:18px;}
+.admin-answer-block .q{font-weight:600;font-size:14px;color:var(--brown);margin-bottom:4px;}
+.admin-answer-block .a{font-size:14.5px;color:var(--ink);line-height:1.6;white-space:pre-wrap;}
+.admin-empty{color:var(--taupe);font-size:14px;}
+.link-back{
+  font-size:13px;color:var(--taupe);cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const SECTIONS = [
+  { title:"Sua história", eyebrow:"Quem é você", fields:[
+    {id:"historia", label:"Me conta um pouco da sua história pessoal e da sua história com a profissão", helper:"Pode falar de tudo: o que te motivou (teve alguma experiência pessoal por trás?), algum momento que marcou sua trajetória, e o que mais te orgulha no seu trabalho."}
+  ]},
+  { title:"Seus serviços", eyebrow:"O que você oferece", fields:[
+    {id:"servicos_todos", label:"Quais são todos os produtos, serviços ou procedimentos que você faz?"},
+    {id:"servicos_destaque", label:"Quais você quer dar mais destaque?"},
+    {id:"servicos_futuro", label:"Existe um serviço ou produto futuro em mente?"}
+  ]},
+  { title:"Como você trabalha", eyebrow:"Seu jeito, seu processo", fields:[
+    {id:"modelo_negocio", label:"Como é o seu modelo de negócio e o processo de vendas?", helper:"Hoje o cliente chega até você e quais são os passos até ele fechar?"},
+    {id:"diferencial", label:"O que você acredita que te diferencia como profissional?"},
+    {id:"o_que_falam", label:"O que as pessoas costumam falar do seu trabalho?"},
+    {id:"como_quer_ser_vista", label:"Como você quer ser vista por quem acabou de chegar no seu Instagram?"},
+    {id:"personalidade_3_palavras", label:"Descreva sua personalidade em 3 palavras."},
+    {id:"valores_inegociaveis", label:"Quais valores são inegociáveis no seu trabalho?"}
+  ]},
+  { title:"Opiniões fortes", eyebrow:"O que ninguém te pergunta", fields:[
+    {id:"opinioes_fortes", label:"10 opiniões fortes suas sobre o que é certo ou errado fazer no seu nicho", helper:"Exemplo: “eu não faço bioestimulador depois do botox” / “eu só indico remédio depois de 3 meses de dieta” / “eu não acredito que ficar postando dica genérica vai adiantar”. Tudo que te causa um “nossa, isso é um absurdo” ou um “nossa, concordo muito” — anota aqui. Essa questão é essencial pra nossa estratégia."}
+  ]},
+  { title:"Seu cliente ideal", eyebrow:"Pra quem você fala", fields:[
+    {id:"cliente_ideal", label:"Quem é o seu cliente ideal? Descreva em detalhes."},
+    {id:"dores_publico", label:"Quais as maiores dores do seu público?"},
+    {id:"medos_publico", label:"E quais os maiores medos?"},
+    {id:"hesitacao", label:"O que costuma fazer alguém hesitar antes de fechar com você?"},
+    {id:"duvidas_frequentes", label:"Quais as dúvidas que você mais ouve?"},
+    {id:"frases_cliente", label:"O seu cliente chega até você e quais são as frases que ele te fala?", helper:"Por exemplo, o problema que ele quer sanar ou a transformação que ele quer ter."},
+    {id:"experiencia_cliente", label:"Como é a experiência do cliente hoje, desde o atendimento inicial até o pós-venda?"}
+  ]},
+  { title:"Objetivos e números", eyebrow:"Pra onde você quer ir", fields:[
+    {id:"objetivo_redes", label:"Qual seu principal objetivo com as redes sociais hoje?", helper:"Atrair novos clientes? Construir autoridade? Vender produtos ou serviços? Criar uma comunidade?"},
+    {id:"faturamento_atual", label:"Se você se sentir confortável em compartilhar, qual o seu faturamento atual?", helper:"Serve como comparação daqui a alguns meses — fica só entre a gente."},
+    {id:"meta_faturamento", label:"Qual sua meta de faturamento, olhando pra daqui um ano?"},
+    {id:"planos_futuros", label:"Tem outros planos futuros?"}
+  ]},
+  { title:"Referências", eyebrow:"O que te inspira", fields:[
+    {id:"referencias", label:"Quem são suas maiores referências?"},
+    {id:"conteudos_replicar", label:"Consegue descrever conteúdos que você acha interessante e gostaria de usar como modelo pro seu perfil?", helper:"Se preferir, pode me mandar prints ou links por WhatsApp depois — aqui é só pra eu já ter uma ideia."}
+  ]},
+  { title:"Pra fechar", eyebrow:"Última pergunta", fields:[
+    {id:"algo_mais", label:"Existe algo importante sobre o seu trabalho que eu não perguntei, e que você acha que eu deveria saber?"}
+  ]}
+];
+
+const FORM_PASSCODE = "meubriefing";
+
+/* ===================== STATE ===================== */
+let state = {
+  view: "gate", // gate | landing | form | thanks | admin-gate | admin | admin-detail
+  clientName: "",
+  clientArea: "",
+  answers: {},
+  adminList: [],
+  adminDetail: null
+};
+
+const app = document.getElementById("app");
+
+/* ===================== ICONS ===================== */
+const micIconSVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="18" x2="12" y2="22"></line></svg>`;
+const stopIconSVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>`;
+const checkIconSVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+const backIconSVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>`;
+
+/* ===================== ÁUDIO: GRAVAR E TRANSCREVER ===================== */
+const canRecordAudio = !!(navigator.mediaDevices && window.MediaRecorder);
+let mediaRecorder = null;
+let audioChunks = [];
+let activeFieldId = null;
+let audioContext = null;
+let analyser = null;
+let levelRafId = null;
+let recTimerId = null;
+let recStartedAt = 0;
+
+function buildIndicatorHTML(seconds){
+  const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const ss = String(seconds % 60).padStart(2, "0");
+  let bars = "";
+  for(let i = 0; i < 12; i++) bars += `<span data-bar="${i}" style="height:2px;"></span>`;
+  return `<span class="rec-dot"></span> Gravando, pode falar... <span class="rec-bars">${bars}</span> <span class="rec-time">${mm}:${ss}</span>`;
+}
+
+function startLevelMeter(stream, hintEl){
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  const source = audioContext.createMediaStreamSource(stream);
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 64;
+  source.connect(analyser);
+  const data = new Uint8Array(analyser.frequencyBinCount);
+
+  const tick = () => {
+    analyser.getByteFrequencyData(data);
+    if(hintEl){
+      const bars = hintEl.querySelectorAll("[data-bar]");
+      bars.forEach((bar, i) => {
+        const v = data[i * 2] || 0; // 0-255
+        bar.style.height = Math.max(2, Math.round((v / 255) * 14)) + "px";
+      });
+    }
+    levelRafId = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function stopLevelMeter(){
+  if(levelRafId) cancelAnimationFrame(levelRafId);
+  levelRafId = null;
+  if(audioContext){ audioContext.close(); audioContext = null; }
+  analyser = null;
+}
+
+async function startRecording(fieldId, textarea, micBtn){
+  if(activeFieldId) return; // só uma gravação por vez, mantém simples
+
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    activeFieldId = fieldId;
+    mediaRecorder = MediaRecorder.isTypeSupported('audio/webm')
+      ? new MediaRecorder(stream, { mimeType: 'audio/webm' })
+      : new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = (e) => { if(e.data.size > 0) audioChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      stopLevelMeter();
+      clearInterval(recTimerId);
+      transcribeAndFill(fieldId, textarea, micBtn);
+    };
+    mediaRecorder.start();
+
+    micBtn.classList.add("active");
+    micBtn.innerHTML = stopIconSVG;
+    textarea.classList.add("recording");
+
+    const hintEl = app.querySelector(`[data-hint="${fieldId}"]`);
+    recStartedAt = Date.now();
+    if(hintEl){
+      hintEl.innerHTML = buildIndicatorHTML(0);
+      recTimerId = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - recStartedAt) / 1000);
+        const timeEl = hintEl.querySelector(".rec-time");
+        if(timeEl){
+          const mm = String(Math.floor(elapsed / 60)).padStart(2, "0");
+          const ss = String(elapsed % 60).padStart(2, "0");
+          timeEl.textContent = `${mm}:${ss}`;
+        }
+      }, 500);
+    }
+    startLevelMeter(stream, hintEl);
+  }catch(e){
+    alert("Não consegui acessar o microfone. Confere se você permitiu o acesso a ele no navegador.");
+  }
+}
+
+function stopRecording(){
+  if(mediaRecorder && mediaRecorder.state !== "inactive"){
+    mediaRecorder.stop();
+  }
+}
+
+async function transcribeAndFill(fieldId, textarea, micBtn){
+  micBtn.classList.remove("active");
+  micBtn.disabled = true;
+  textarea.classList.remove("recording");
+  textarea.classList.add("transcribing");
+  const hintEl = app.querySelector(`[data-hint="${fieldId}"]`);
+  if(hintEl) hintEl.textContent = "Transcrevendo o que você falou...";
+
+  const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+  const formData = new FormData();
+  formData.append("audio", blob, "gravacao.webm");
+
+  try{
+    const res = await fetch("/api/transcribe", { method: "POST", body: formData });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || "Erro na transcrição.");
+    const base = textarea.value.trim();
+    const novo = (data.text || "").trim();
+    textarea.value = base ? base + " " + novo : novo;
+    state.answers[fieldId] = textarea.value;
+  }catch(e){
+    alert("Não consegui transcrever esse áudio agora. Tenta gravar de novo, ou escreve a resposta. (" + e.message + ")");
+  }finally{
+    micBtn.disabled = false;
+    micBtn.innerHTML = micIconSVG;
+    textarea.classList.remove("transcribing");
+    if(hintEl) hintEl.textContent = "Toque no microfone, fale sua resposta e toque de novo pra parar. O texto é preenchido automaticamente.";
+    activeFieldId = null;
+    mediaRecorder = null;
+  }
+}
+
+/* ===================== API: SALVAR E CARREGAR BRIEFINGS ===================== */
+async function saveBriefing(payload){
+  const res = await fetch("/api/briefings", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error || "Erro ao salvar.");
+  return data.id;
+}
+
+async function loadAllBriefings(passcode){
+  const res = await fetch("/api/briefings?passcode=" + encodeURIComponent(passcode));
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error || "Erro ao carregar.");
+  return data.map(row => ({
+    id: row.id,
+    data: {
+      clientName: row.client_name,
+      clientArea: row.client_area,
+      submittedAt: new Date(row.submitted_at).getTime(),
+      answers: row.answers || {}
+    }
+  }));
+}
+
+/* ===================== RENDER ===================== */
+function render(){
+  if(state.view === "gate") return renderGate();
+  if(state.view === "landing") return renderLanding();
+  if(state.view === "form") return renderForm();
+  if(state.view === "thanks") return renderThanks();
+  if(state.view === "admin-gate") return renderAdminGate();
+  if(state.view === "admin") return renderAdminList();
+  if(state.view === "admin-detail") return renderAdminDetail();
+}
+
+function renderGate(){
+  app.innerHTML = `
+    <div class="card">
+      <p class="eyebrow">Acesso protegido</p>
+      <h1 class="title" style="font-size:24px;">Este briefing é exclusivo pra você.</h1>
+      <div class="intro-text" style="margin-bottom:24px;">
+        <p>Acesse com a senha enviada pra você no WhatsApp.</p>
+      </div>
+      <div class="field-group">
+        <label for="gatePassInput">Senha</label>
+        <input class="text-input" id="gatePassInput" type="password" placeholder="Digite a senha">
+      </div>
+      <button class="btn btn-primary btn-block" id="gatePassBtn">Entrar</button>
+      <p class="footer-note" id="gatePassError" style="display:none;color:#a33;">Senha incorreta.</p>
+    </div>
+    <p class="footer-note"><a id="adminLinkGate">Acesso da equipe</a></p>
+  `;
+  const tryEnter = () => {
+    const val = document.getElementById("gatePassInput").value;
+    if(val === FORM_PASSCODE){
+      state.view = "landing";
+      render();
+    } else {
+      document.getElementById("gatePassError").style.display = "block";
+    }
+  };
+  document.getElementById("gatePassBtn").onclick = tryEnter;
+  document.getElementById("gatePassInput").addEventListener("keydown", (e) => {
+    if(e.key === "Enter") tryEnter();
+  });
+  document.getElementById("adminLinkGate").onclick = () => {
+    state.view = "admin-gate";
+    render();
+  };
+}
+
+function renderLanding(){
+  app.innerHTML = `
+    <div class="card">
+      <p class="eyebrow">Briefing de estratégia</p>
+      <h1 class="title">Seja bem-vinda a um dos processos mais importantes da gestão.</h1>
+      <div class="intro-text">
+        <p>Por esse briefing eu consigo entender melhor sobre você e o seu trabalho — e assim criar conteúdos que realmente façam sentido pra você, que atendam seus objetivos e se tornem únicos e autênticos. É o que nos tira do "mais do mesmo" e nos destaca no mar de gente que produz conteúdo hoje.</p>
+        <p>Então fique à vontade pra me contar tudo, sem receio de estar escrevendo demais!</p>
+      </div>
+      <div class="ritual-box">
+        <p class="ritual-title">Antes de começar</p>
+        <ul class="ritual-list">
+          <li>Escolha um ambiente calmo.</li>
+          <li>Pegue sua bebida favorita.</li>
+          <li>Poste um story desse momento e nos marque.</li>
+          <li>Escreva com o coração e fale como se não houvesse amanhã, rs.</li>
+        </ul>
+      </div>
+      <div class="intro-text" style="margin-bottom:24px;">
+        <p style="margin:0;">Preencha com o máximo de detalhes possíveis e do seu jeito.</p>
+      </div>
+      <div class="field-group">
+        <label for="inputName">Seu nome</label>
+        <input class="text-input" id="inputName" type="text" placeholder="Como você se chama" value="${escapeAttr(state.clientName)}">
+      </div>
+      <div class="field-group">
+        <label for="inputArea">Qual sua área de atuação, e há quanto tempo você atua nela?</label>
+        <input class="text-input" id="inputArea" type="text" placeholder="Ex: Harmonização facial, há 5 anos" value="${escapeAttr(state.clientArea)}">
+      </div>
+      <button class="btn btn-primary btn-block" id="startBtn">Começar meu briefing</button>
+    </div>
+    <p class="footer-note"><a id="adminLink">Acesso da equipe</a></p>
+  `;
+  document.getElementById("startBtn").onclick = () => {
+    state.clientName = document.getElementById("inputName").value.trim();
+    state.clientArea = document.getElementById("inputArea").value.trim();
+    state.view = "form";
+    render();
+  };
+  document.getElementById("adminLink").onclick = () => {
+    state.view = "admin-gate";
+    render();
+  };
+}
+
+function renderForm(){
+  let sectionsHTML = "";
+  SECTIONS.forEach(section => {
+    let fieldsHTML = "";
+    section.fields.forEach(f => {
+      const val = state.answers[f.id] || "";
+      fieldsHTML += `
+        <div class="q-block">
+          <p class="q-label">${f.label}</p>
+          ${f.helper ? `<p class="q-helper">${f.helper}</p>` : ""}
+          <div class="answer-wrap">
+            <textarea class="answer" data-field="${f.id}" placeholder="Escreva aqui, ou toque no microfone pra falar...">${escapeHTML(val)}</textarea>
+            ${canRecordAudio ? `<button type="button" class="mic-btn" data-mic="${f.id}" title="Gravar resposta em áudio">${micIconSVG}</button>` : ""}
+          </div>
+          ${canRecordAudio ? `<p class="mic-hint" data-hint="${f.id}">Toque no microfone, fale sua resposta e toque de novo pra parar. O texto é preenchido automaticamente.</p>` : `<p class="mic-unsupported">Seu navegador não suporta gravação de áudio aqui. Pode digitar sua resposta normalmente.</p>`}
+        </div>
+      `;
+    });
+    sectionsHTML += `
+      <div class="section-divider">
+        <p class="section-eyebrow">${section.eyebrow}</p>
+        <h2 class="section-title">${section.title}</h2>
+        ${fieldsHTML}
+      </div>
+    `;
+  });
+
+  app.innerHTML = `
+    <div class="card">
+      <p class="eyebrow">${escapeHTML(state.clientName || "Seu briefing")}</p>
+      <h1 class="title" style="font-size:24px;">Todas as perguntas estão aqui, sem pressa.</h1>
+      <div class="intro-text" style="margin-bottom:8px;">
+        <p style="margin:0;">Responde na ordem que quiser, salva o quanto quiser escrever, e usa o microfone sempre que preferir falar.</p>
+      </div>
+      ${sectionsHTML}
+      <div class="submit-row">
+        <button class="btn btn-primary btn-block" id="submitBtn">Enviar briefing</button>
+        <p class="footer-note" id="submitError" style="display:none;color:#a33;margin-top:14px;"></p>
+      </div>
+    </div>
+  `;
+
+  SECTIONS.forEach(section => {
+    section.fields.forEach(f => {
+      const ta = app.querySelector(`textarea[data-field="${f.id}"]`);
+      ta.addEventListener("input", () => { state.answers[f.id] = ta.value; });
+      const micBtn = app.querySelector(`[data-mic="${f.id}"]`);
+      if(micBtn){
+        micBtn.addEventListener("click", () => {
+          if(activeFieldId === f.id){
+            stopRecording();
+          } else if(!activeFieldId){
+            startRecording(f.id, ta, micBtn);
+          }
+        });
+      }
+    });
+  });
+
+  document.getElementById("submitBtn").onclick = async () => {
+    stopRecording();
+    const btn = document.getElementById("submitBtn");
+    const errorEl = document.getElementById("submitError");
+    errorEl.style.display = "none";
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
+
+    const payload = {
+      clientName: state.clientName || "Sem nome",
+      clientArea: state.clientArea || "",
+      answers: state.answers
+    };
+    try{
+      await saveBriefing(payload);
+      state.view = "thanks";
+      render();
+    }catch(e){
+      btn.disabled = false;
+      btn.textContent = "Enviar briefing";
+      errorEl.textContent = "Não consegui salvar agora (" + e.message + "). Confere sua conexão e tenta de novo.";
+      errorEl.style.display = "block";
+    }
+  };
+}
+
+function renderThanks(){
+  app.innerHTML = `
+    <div class="card">
+      <div class="thanks-icon">${checkIconSVG}</div>
+      <h1 class="title">Recebi tudo, obrigada.</h1>
+      <div class="intro-text">
+        <p>Seu briefing chegou até mim, com carinho e com calma — exatamente como pedi. Vou usar cada parte disso pra construir uma estratégia que realmente combine com você.</p>
+        <p>Qualquer coisa que lembrar depois e quiser complementar, é só me chamar.</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderAdminGate(){
+  app.innerHTML = `
+    <div class="card">
+      <p class="link-back" id="backLanding">${backIconSVG} Voltar</p>
+      <h1 class="title" style="font-size:22px;">Área da equipe</h1>
+      <div class="field-group">
+        <label for="passInput">Senha</label>
+        <input class="text-input" id="passInput" type="password" placeholder="Digite a senha">
+      </div>
+      <button class="btn btn-primary btn-block" id="passBtn">Entrar</button>
+      <p class="footer-note" id="passError" style="display:none;color:#a33;">Senha incorreta.</p>
+    </div>
+  `;
+  document.getElementById("backLanding").onclick = () => { state.view = "landing"; render(); };
+  const tryLogin = async () => {
+    const val = document.getElementById("passInput").value;
+    const btn = document.getElementById("passBtn");
+    btn.disabled = true;
+    try{
+      state.adminList = await loadAllBriefings(val);
+      state.adminPasscode = val;
+      state.view = "admin";
+      render();
+    }catch(e){
+      document.getElementById("passError").style.display = "block";
+      btn.disabled = false;
+    }
+  };
+  document.getElementById("passBtn").onclick = tryLogin;
+  document.getElementById("passInput").addEventListener("keydown", (e) => {
+    if(e.key === "Enter") tryLogin();
+  });
+}
+
+function renderAdminList(){
+  let itemsHTML = "";
+  if(state.adminList.length === 0){
+    itemsHTML = `<p class="admin-empty">Nenhum briefing recebido ainda.</p>`;
+  } else {
+    state.adminList.forEach((item, idx) => {
+      const d = new Date(item.data.submittedAt);
+      itemsHTML += `
+        <div class="admin-item" data-idx="${idx}">
+          <div class="name">${escapeHTML(item.data.clientName)}${item.data.clientArea ? " · " + escapeHTML(item.data.clientArea) : ""}</div>
+          <div class="meta">${d.toLocaleDateString("pt-BR")} às ${d.toLocaleTimeString("pt-BR", {hour:"2-digit",minute:"2-digit"})}</div>
+        </div>
+      `;
+    });
+  }
+  app.innerHTML = `
+    <div class="card">
+      <p class="link-back" id="backLanding">${backIconSVG} Sair da área da equipe</p>
+      <h1 class="title" style="font-size:22px;">Briefings recebidos</h1>
+      ${state.adminList.length > 0 ? `<button class="btn btn-ghost btn-block" id="backupBtn" style="margin-bottom:24px;">Baixar backup de tudo</button>` : ""}
+      ${itemsHTML}
+    </div>
+  `;
+  document.getElementById("backLanding").onclick = () => { state.view = "landing"; render(); };
+  const backupBtn = document.getElementById("backupBtn");
+  if(backupBtn){
+    backupBtn.onclick = () => {
+      let text = `BACKUP DE BRIEFINGS — gerado em ${new Date().toLocaleString("pt-BR")}\n`;
+      text += `Total de briefings: ${state.adminList.length}\n\n`;
+      text += "=".repeat(50) + "\n\n";
+      state.adminList.forEach(item => {
+        const d = new Date(item.data.submittedAt);
+        text += `CLIENTE: ${item.data.clientName}\n`;
+        if(item.data.clientArea) text += `ÁREA: ${item.data.clientArea}\n`;
+        text += `RECEBIDO EM: ${d.toLocaleDateString("pt-BR")} às ${d.toLocaleTimeString("pt-BR", {hour:"2-digit",minute:"2-digit"})}\n\n`;
+        SECTIONS.forEach(section => {
+          section.fields.forEach(f => {
+            const val = item.data.answers[f.id];
+            if(val && val.trim()){
+              text += `${f.label}\n${val.trim()}\n\n`;
+            }
+          });
+        });
+        text += "=".repeat(50) + "\n\n";
+      });
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0,10);
+      a.href = url;
+      a.download = `backup-briefings-${stamp}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+  }
+  app.querySelectorAll(".admin-item").forEach(el => {
+    el.onclick = () => {
+      state.adminDetail = state.adminList[parseInt(el.dataset.idx)];
+      state.view = "admin-detail";
+      render();
+    };
+  });
+}
+
+function renderAdminDetail(){
+  const item = state.adminDetail;
+  const d = new Date(item.data.submittedAt);
+  let answersHTML = "";
+  SECTIONS.forEach(section => {
+    section.fields.forEach(f => {
+      const val = item.data.answers[f.id];
+      if(val && val.trim()){
+        answersHTML += `
+          <div class="admin-answer-block">
+            <div class="q">${f.label}</div>
+            <div class="a">${escapeHTML(val)}</div>
+          </div>
+        `;
+      }
+    });
+  });
+  app.innerHTML = `
+    <div class="card">
+      <p class="link-back" id="backList">${backIconSVG} Voltar pra lista</p>
+      <h1 class="title" style="font-size:22px;">${escapeHTML(item.data.clientName)}</h1>
+      <p class="q-helper" style="margin-bottom:24px;">${item.data.clientArea ? escapeHTML(item.data.clientArea) + " · " : ""}${d.toLocaleDateString("pt-BR")} às ${d.toLocaleTimeString("pt-BR", {hour:"2-digit",minute:"2-digit"})}</p>
+      ${answersHTML || `<p class="admin-empty">Sem respostas registradas.</p>`}
+      <button class="btn btn-ghost btn-block" id="copyBtn">Copiar tudo como texto</button>
+      <button class="btn btn-ghost btn-block" id="pdfBtn" style="margin-top:10px;">Baixar em PDF</button>
+    </div>
+  `;
+  document.getElementById("backList").onclick = () => { state.view = "admin"; render(); };
+  document.getElementById("copyBtn").onclick = () => {
+    let text = `Briefing — ${item.data.clientName}\n${item.data.clientArea || ""}\n\n`;
+    SECTIONS.forEach(section => {
+      section.fields.forEach(f => {
+        const val = item.data.answers[f.id];
+        if(val && val.trim()){
+          text += `${f.label}\n${val.trim()}\n\n`;
+        }
+      });
+    });
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById("copyBtn");
+      const original = btn.textContent;
+      btn.textContent = "Copiado!";
+      setTimeout(() => { btn.textContent = original; }, 1800);
+    });
+  };
+  document.getElementById("pdfBtn").onclick = () => downloadBriefingPDF(item);
+}
+
+function downloadBriefingPDF(item){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "pt", format: "a4" });
+  const marginX = 48;
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const maxWidth = pageWidth - marginX * 2;
+  let y = 56;
+
+  const d = new Date(item.data.submittedAt);
+  const dataFormatada = `${d.toLocaleDateString("pt-BR")} às ${d.toLocaleTimeString("pt-BR", {hour:"2-digit",minute:"2-digit"})}`;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(17);
+  doc.setTextColor(20, 18, 16);
+  doc.text(item.data.clientName || "Sem nome", marginX, y);
+  y += 20;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10.5);
+  doc.setTextColor(120, 110, 100);
+  const subtitulo = item.data.clientArea ? `${item.data.clientArea}  ·  ${dataFormatada}` : dataFormatada;
+  doc.text(subtitulo, marginX, y);
+  y += 30;
+
+  const ensureSpace = (linhas) => {
+    if(y + linhas * 14 > pageHeight - 56){
+      doc.addPage();
+      y = 56;
+    }
+  };
+
+  SECTIONS.forEach(section => {
+    section.fields.forEach(f => {
+      const val = item.data.answers[f.id];
+      if(!val || !val.trim()) return;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11.5);
+      doc.setTextColor(43, 21, 0);
+      const qLines = doc.splitTextToSize(f.label, maxWidth);
+      ensureSpace(qLines.length);
+      qLines.forEach(line => { doc.text(line, marginX, y); y += 15; });
+      y += 3;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10.5);
+      doc.setTextColor(20, 18, 16);
+      const aLines = doc.splitTextToSize(val.trim(), maxWidth);
+      aLines.forEach(line => {
+        ensureSpace(1);
+        doc.text(line, marginX, y);
+        y += 13;
+      });
+      y += 18;
+    });
+  });
+
+  const stamp = new Date(item.data.submittedAt).toISOString().slice(0, 10);
+  const nomeArquivo = (item.data.clientName || "briefing").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  doc.save(`briefing-${nomeArquivo}-${stamp}.pdf`);
+}
+
+/* ===================== UTILS ===================== */
+function escapeHTML(str){
+  return (str || "").replace(/[&<>"']/g, (m) => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[m]));
+}
+function escapeAttr(str){ return escapeHTML(str); }
+
+render();
+</script>
+</body>
+</html>
